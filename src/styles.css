@@ -12,3 +12,5 @@
 .globe-glass b{display:none}.globe-base span{color:#fff}.tree-caption{right:14px;transform:none}.final-message>p{color:#fff}.empty-album h3{font-size:26px}
 @media(max-width:520px){.tree-wrap{width:100%;max-width:390px}.l3{width:calc(100% - 24px)}.tree-caption{right:16px}.progress-section{min-width:0}.progress-copy{min-width:0}.milestones{padding-right:2px}}
 @media(max-width:350px){.brand strong{font-size:14px}.topbar{padding-inline:10px}.sound-button,.menu-button{width:42px;padding:0;justify-content:center}.menu-button{margin-left:auto}.hero{padding-inline:16px}.countdown div{width:58px;padding-inline:4px}.hero-cta{padding-inline:16px;font-size:14px}.progress-section{padding-inline:16px}.tree-wrap{transform:scale(.78);margin-left:-7%;width:114%}}
+
+@media(max-width:900px){.hero-art{min-height:0}.hero-art img{height:auto;aspect-ratio:3 / 2}.hero-art .paper-note{bottom:4%;padding:6px 10px;font-size:clamp(11px,3vw,17px)}}
