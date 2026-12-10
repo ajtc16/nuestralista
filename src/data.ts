@@ -38,10 +38,12 @@ function make(items: string[], chapter: Chapter, offset: number): Adventure[] {
   })
 }
 
+export const retiredAdventureIds = new Set(['romance-4', 'romance-9', 'family-11'])
 export const initialAdventures = [...make(romance, 'romance', 100), ...make(family, 'family', 200), ...make(farewell, 'farewell', 300)]
+  .filter(adventure => !retiredAdventureIds.has(adventure.id))
 
 export const chapterMeta = {
-  romance: { kicker: 'Capítulo I', title: 'Flor y Antonio', icon: '♥', blurb: 'Doce pausas para seguir eligiéndose.' },
+  romance: { kicker: 'Capítulo I', title: 'Flor y Antonio', icon: '♥', blurb: 'Pausas para seguir eligiéndose.' },
   family: { kicker: 'Capítulo II', title: 'Aventuras en familia', icon: '✦', blurb: 'Ideas pequeñas para cinco grandes recuerdos.' },
   farewell: { kicker: 'Capítulo III', title: 'Despidiendo el 2026', icon: '★', blurb: 'Guardar lo vivido y recibir juntos lo que viene.' }
 } as const

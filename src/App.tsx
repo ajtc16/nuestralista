@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Archive, CalendarDays, Camera, Check, ChevronDown, Download, Edit3, Gift, Heart, ImagePlus, Menu, Music2, Plus, RefreshCw, Shuffle, Sparkles, Trash2, Upload, X } from 'lucide-react'
-import { chapterMeta, initialAdventures } from './data'
+import { chapterMeta, initialAdventures, retiredAdventureIds } from './data'
 import { loadState, saveState } from './db'
 import type { Adventure, AppState, Chapter } from './types'
 
@@ -132,9 +132,10 @@ function App() {
   useEffect(() => { loadState().then(saved => { if (saved) setState(saved); setReady(true) }).catch(() => setReady(true)) }, [])
   useEffect(() => { if (ready) saveState(state) }, [state, ready])
 
-  const completed = state.adventures.filter(a => a.completed).length
-  const pending = state.adventures.filter(a => !a.completed)
-  const percent = Math.round((completed / state.adventures.length) * 100)
+  const activeAdventures = state.adventures.filter(a => !retiredAdventureIds.has(a.id))
+  const completed = activeAdventures.filter(a => a.completed).length
+  const pending = activeAdventures.filter(a => !a.completed)
+  const percent = activeAdventures.length ? Math.round((completed / activeAdventures.length) * 100) : 0
 
   const update = (adventure: Adventure) => setState(s => ({ ...s, adventures: s.adventures.map(a => a.id === adventure.id ? adventure : a) }))
   const toggle = (adventure: Adventure) => {
@@ -186,7 +187,7 @@ function App() {
 
       <section className="adventures" id="aventuras">
         <div className="section-heading"><span className="eyebrow">Nuestro checklist</span><h2>Tres capítulos. Una sola historia.</h2><p>Elijan una fecha, guarden una foto y escriban eso que no quieren olvidar.</p></div>
-        {chapterOrder.map((chapter, ci) => { const meta = chapterMeta[chapter]; const items = state.adventures.filter(a => a.chapter === chapter); const done = items.filter(a => a.completed).length; return <div className={`chapter chapter-${chapter}`} key={chapter}>
+        {chapterOrder.map((chapter, ci) => { const meta = chapterMeta[chapter]; const items = activeAdventures.filter(a => a.chapter === chapter); const done = items.filter(a => a.completed).length; return <div className={`chapter chapter-${chapter}`} key={chapter}>
           <div className="chapter-head"><div className="chapter-number">0{ci+1}</div><div><span>{meta.kicker}</span><h2>{meta.title} <i>{meta.icon}</i></h2><p>{meta.blurb}</p></div><div className="chapter-progress"><strong>{done}/{items.length}</strong><span>vividas</span></div></div>
           <div className="adventure-list">{items.map(item => <AdventureCard key={item.id} item={item} onToggle={toggle} onEdit={setEditing}/>)}</div>
         </div> })}
@@ -199,7 +200,7 @@ function App() {
         <div className="progress-copy"><span className="eyebrow">Nuestro camino</span><h2>Cada aventura enciende una luz.</h2><p>El árbol crece con ustedes. Al completar una actividad aparece un nuevo adorno para recordar que el mejor regalo fue hacerla juntos.</p>
           <div className="stats"><div><strong>{completed}</strong><span>completadas</span></div><div><strong>{pending.length}</strong><span>pendientes</span></div><div><strong>{daysUntil2027()}</strong><span>días restantes</span></div><div><strong>{percent}%</strong><span>del camino</span></div></div>
           <div className="progress-track"><span style={{ transform: `scaleX(${percent/100})` }}/></div><div className="milestones"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-        </div><ChristmasTree completed={completed} total={state.adventures.length}/>
+        </div><ChristmasTree completed={completed} total={activeAdventures.length}/>
       </section>
 
       <section className="album-section" id="album">
