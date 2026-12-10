@@ -70,7 +70,7 @@ function AdventureEditor({ adventure, onSave, onDelete, onClose }: { adventure: 
     <h2>Detalles de la aventura</h2>
     <label>Actividad<input value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })}/></label>
     <label>Fecha<input type="date" value={draft.date || ''} onChange={e => setDraft({ ...draft, date: e.target.value })}/></label>
-    <label>Una pequeña anécdota<textarea rows={4} placeholder="¿Qué hizo especial este momento?" value={draft.note || ''} onChange={e => setDraft({ ...draft, note: e.target.value })}/></label>
+    <label>Una pequeña anécdota<textarea rows={4} placeholder="¿Qué queremos recordar de este momento?" value={draft.note || ''} onChange={e => setDraft({ ...draft, note: e.target.value })}/></label>
     <label className="photo-upload"><ImagePlus/> Agregar fotografías<input hidden type="file" accept="image/*" multiple onChange={e => onPhotos(e.target.files)}/></label>
     {draft.photos.length > 0 && <div className="photo-strip">{draft.photos.map((src, i) => <div key={i}><img src={src} alt="Recuerdo de esta aventura"/><button aria-label="Quitar foto" onClick={() => setDraft({ ...draft, photos: draft.photos.filter((_, n) => n !== i) })}><X/></button></div>)}</div>}
     <div className="modal-actions"><button className="danger-text" onClick={() => { onDelete(draft.id); onClose() }}><Trash2/> Eliminar</button><button className="primary" onClick={() => { onSave(draft); onClose() }}>Guardar recuerdo</button></div>
@@ -90,12 +90,12 @@ function SnowGlobe({ pending, onReveal }: { pending: Adventure[]; onReveal: (fil
   const [shaking, setShaking] = useState(false)
   const surprise = () => { setShaking(true); window.setTimeout(() => { setShaking(false); onReveal(filter) }, 850) }
   return <section className="surprise-section" id="sorpresa">
-    <div className="section-heading light"><span className="eyebrow">La esfera mágica</span><h2>¿Qué aventura hacemos hoy?</h2><p>Dejen que un poco de azar elija por ustedes.</p></div>
+    <div className="section-heading light"><span className="eyebrow">La esfera mágica</span><h2>¿Qué aventura hacemos hoy?</h2><p>Dejemos que un poco de azar elija por nosotros.</p></div>
     <motion.div className={`snow-globe ${shaking ? 'shaking' : ''}`} animate={shaking ? { rotate: [0, -4, 4, -3, 3, 0], x: [0, -3, 3, -2, 2, 0] } : {}} transition={{ duration: .8 }}>
       <div className="globe-glass"><span className="globe-moon">✦</span><div className="globe-house"><i/><i/></div>{Array.from({ length: 16 }, (_, i) => <b key={i} style={{ '--i': i } as React.CSSProperties}>•</b>)}</div><div className="globe-base"><span>Nuestra aventura</span></div>
     </motion.div>
     <div className="filter-pills" aria-label="Tipo de aventura">{([['romance','Plan romántico'],['family','Plan familiar'],['all','Cualquier aventura'],['free','Sin gastar'],['home','En casa']] as [Filter,string][]).map(([value,label]) => <button key={value} className={filter === value ? 'active' : ''} onClick={() => setFilter(value)}>{label}</button>)}</div>
-    <button className="gold-button" onClick={surprise} disabled={!pending.length}><Shuffle/> {pending.length ? 'Sorpréndenos' : 'Ya las hicieron todas'}</button>
+    <button className="gold-button" onClick={surprise} disabled={!pending.length}><Shuffle/> {pending.length ? 'Sorpréndenos' : 'Ya hicimos todas las aventuras'}</button>
   </section>
 }
 
@@ -176,7 +176,7 @@ function App() {
           <a className="primary hero-cta" href="#aventuras" onClick={() => setState(s => ({ ...s, started: true }))}>Comencemos nuestra aventura <span>→</span></a>
         </div>
         <div className="hero-art"><img src="/hero-family.jpg" alt="Antonio, Flor, Juanma, José Martín y Agustín reunidos junto al árbol de Navidad"/><div className="paper-note">Para Antonio, Flor,<br/>Juanma, José Martín<br/>y Agustín <Heart/></div></div>
-        <div className="scroll-note">Desliza para abrir el libro <ChevronDown/></div>
+        <div className="scroll-note">Abramos nuestro libro <ChevronDown/></div>
       </section>
 
       <section className="intro-story">
@@ -186,7 +186,7 @@ function App() {
       </section>
 
       <section className="adventures" id="aventuras">
-        <div className="section-heading"><span className="eyebrow">Nuestro checklist</span><h2>Tres capítulos. Una sola historia.</h2><p>Elijan una fecha, guarden una foto y escriban eso que no quieren olvidar.</p></div>
+        <div className="section-heading"><span className="eyebrow">Nuestro checklist</span><h2>Tres capítulos. Una sola historia.</h2><p>Elijamos una fecha, guardemos una foto y escribamos lo que no queremos olvidar.</p></div>
         {chapterOrder.map((chapter, ci) => { const meta = chapterMeta[chapter]; const items = activeAdventures.filter(a => a.chapter === chapter); const done = items.filter(a => a.completed).length; return <div className={`chapter chapter-${chapter}`} key={chapter}>
           <div className="chapter-head"><div className="chapter-number">0{ci+1}</div><div><span>{meta.kicker}</span><h2>{meta.title} <i>{meta.icon}</i></h2><p>{meta.blurb}</p></div><div className="chapter-progress"><strong>{done}/{items.length}</strong><span>vividas</span></div></div>
           <div className="adventure-list">{items.map(item => <AdventureCard key={item.id} item={item} onToggle={toggle} onEdit={setEditing}/>)}</div>
@@ -197,21 +197,21 @@ function App() {
       <SnowGlobe pending={pending} onReveal={reveal}/>
 
       <section className="progress-section" id="progreso">
-        <div className="progress-copy"><span className="eyebrow">Nuestro camino</span><h2>Cada aventura enciende una luz.</h2><p>El árbol crece con ustedes. Al completar una actividad aparece un nuevo adorno para recordar que el mejor regalo fue hacerla juntos.</p>
+        <div className="progress-copy"><span className="eyebrow">Nuestro camino</span><h2>Cada aventura enciende una luz.</h2><p>Nuestro árbol crece con cada aventura. Cada vez que completamos una, encendemos un adorno para recordar lo que vivimos juntos.</p>
           <div className="stats"><div><strong>{completed}</strong><span>completadas</span></div><div><strong>{pending.length}</strong><span>pendientes</span></div><div><strong>{daysUntil2027()}</strong><span>días restantes</span></div><div><strong>{percent}%</strong><span>del camino</span></div></div>
           <div className="progress-track"><span style={{ transform: `scaleX(${percent/100})` }}/></div><div className="milestones"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
         </div><ChristmasTree completed={completed} total={activeAdventures.length}/>
       </section>
 
       <section className="album-section" id="album">
-        <div className="section-heading"><span className="eyebrow">Nuestro álbum</span><h2>Recuerdos para volver.</h2><p>Las aventuras terminadas que tienen una foto o una anécdota viven aquí.</p></div>
-        <div className="scrapbook">{memories.length ? memories.map((m,i) => <article className="memory" key={m.id} style={{ '--r': `${(i%2 ? 2.2 : -2.2)}deg` } as React.CSSProperties}><span className="tape"/>{m.photos[0] ? <img src={m.photos[0]} alt={`Recuerdo: ${m.title}`}/> : <div className="memory-placeholder"><Heart/></div>}<h3>{m.title}</h3>{m.date && <time>{new Date(`${m.date}T12:00`).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</time>}{m.note && <p>{m.note}</p>}</article>) : <div className="empty-album"><Archive/><h3>La primera página los espera</h3><p>Completen una aventura y agreguen una foto o una anécdota.</p></div>}</div>
+        <div className="section-heading"><span className="eyebrow">Nuestro álbum</span><h2>Recuerdos para volver.</h2><p>Aquí guardamos las fotos y anécdotas de las aventuras que ya vivimos.</p></div>
+        <div className="scrapbook">{memories.length ? memories.map((m,i) => <article className="memory" key={m.id} style={{ '--r': `${(i%2 ? 2.2 : -2.2)}deg` } as React.CSSProperties}><span className="tape"/>{m.photos[0] ? <img src={m.photos[0]} alt={`Recuerdo: ${m.title}`}/> : <div className="memory-placeholder"><Heart/></div>}<h3>{m.title}</h3>{m.date && <time>{new Date(`${m.date}T12:00`).toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}</time>}{m.note && <p>{m.note}</p>}</article>) : <div className="empty-album"><Archive/><h3>La primera página nos espera</h3><p>Cuando completemos una aventura, guardemos una foto o una anécdota.</p></div>}</div>
         <div className="album-actions"><button className="secondary" onClick={exportPdf}><Download/> Exportar álbum como PDF</button><button className="text-button" onClick={exportBackup}><Download/> Guardar respaldo</button><button className="text-button" onClick={() => importRef.current?.click()}><Upload/> Importar respaldo</button><input ref={importRef} hidden type="file" accept="application/json" onChange={e => importBackup(e.target.files?.[0])}/></div>
       </section>
 
       <section className="final-message"><span>✦</span><blockquote>“Nuestra única regla: no importa cuánto dinero gastemos ni cuántas aventuras completemos. Lo importante es terminar el año con más risas, más abrazos y más historias que contar juntos.”</blockquote><p>Que nuestros hijos recuerden una infancia llena de momentos felices y que nosotros nunca dejemos de enamorarnos.</p><div className="signature">Siempre juntos, nuestra familia</div></section>
     </main>
-    <footer><div className="footer-mark">Nuestra aventura <span>2026</span></div><p>Hecho para Antonio, Flor, Juanma, José Martín y Agustín.</p><button className="text-button" onClick={exportBackup}>Guardar una copia</button></footer>
+    <footer><div className="footer-mark">Nuestra aventura <span>2026</span></div><p>Nuestra familia: Antonio, Flor, Juanma, José Martín y Agustín.</p><button className="text-button" onClick={exportBackup}>Guardar una copia</button></footer>
 
     <AnimatePresence>
       {editing && <AdventureEditor adventure={editing} onSave={update} onDelete={remove} onClose={() => setEditing(null)}/>} 
